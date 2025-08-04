@@ -1,0 +1,3 @@
+# Version directory placeholder. The real rig will contain:
+# - qubitcoin-miner-linux.tar.gz (payload)
+# - bin/ (extracted binary), created by h-run.sh on the rig

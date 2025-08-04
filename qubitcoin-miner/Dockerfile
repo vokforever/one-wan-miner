@@ -60,6 +60,7 @@ RUN set -euo pipefail; \
     cmake --build . -j"$(nproc)"
 
 # Package artifacts into dist/qubitcoin-miner-linux.tar.gz
+# Also include HiveOS custom miner integration from /work/hiveos/custom/one-wan-miner
 RUN set -euo pipefail; \
     mkdir -p dist/qubitcoin-miner/HIVE; \
     # Try common locations for the built binary
@@ -80,6 +81,13 @@ RUN set -euo pipefail; \
     if [ -f "/work/HIVE/stats.sh" ]; then install -m 0755 "/work/HIVE/stats.sh" "dist/qubitcoin-miner/HIVE/stats.sh"; fi; \
     if [ -f "/work/README.md" ]; then cp "/work/README.md" "dist/qubitcoin-miner/README.md"; fi; \
     if [ -f "/work/config.json" ]; then cp "/work/config.json" "dist/qubitcoin-miner/config.json"; fi; \
+    # Include HiveOS custom integration if present in build context
+    if [ -d "/work/../hiveos/custom/one-wan-miner" ]; then \
+      mkdir -p "dist/qubitcoin-miner/hiveos/custom"; \
+      cp -a "/work/../hiveos/custom/one-wan-miner" "dist/qubitcoin-miner/hiveos/custom/"; \
+      # Normalize permissions for shell scripts
+      find "dist/qubitcoin-miner/hiveos/custom/one-wan-miner" -type f -name '*.sh' -exec chmod 0755 {} \; || true; \
+    fi; \
     cd dist && tar -czf qubitcoin-miner-linux.tar.gz qubitcoin-miner
 
 # Final instruction: print location
