@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "tavily": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tavily-mcp@0.2.3"
+      ],
+      "env": {
+        "TAVILY_API_KEY": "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"
+      },
+      "alwaysAllow": [
+        "tavily-search"
+      ]
+    }
+  }
+}

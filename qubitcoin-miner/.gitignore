@@ -1,0 +1,31 @@
+# Build artifacts
+/build
+/build-*
+/CMakeFiles
+/CMakeCache.txt
+/Makefile
+/*.sln
+/*.vcxproj
+/*.vcxproj.filters
+/cmake_install.cmake
+/*.user
+
+# IDE junk
+.vscode/
+.idea/
+*.iml
+
+# Binaries
+/qubitcoin-miner
+/*.exe
+/*.dll
+/*.so
+/*.dylib
+
+# Logs
+logs/
+*.log
+
+# Packages
+/*.tar.gz
+/*.zip
